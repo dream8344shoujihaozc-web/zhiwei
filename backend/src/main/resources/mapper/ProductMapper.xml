@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiwei.mapper.ProductMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO product (merchant_id, category_id, brand_id, name, subtitle, main_image, images, detail, price, stock, status, audit_status, sort)
+        VALUES (#{merchantId}, #{categoryId}, #{brandId}, #{name}, #{subtitle}, #{mainImage}, #{images}, #{detail}, #{price}, #{stock}, #{status}, #{auditStatus}, #{sort})
+    </insert>
+
+    <select id="selectById" resultType="com.zhiwei.entity.Product">SELECT * FROM product WHERE id = #{id}</select>
+
+    <update id="updateById">
+        UPDATE product
+        <set>
+            <if test="categoryId != null">category_id=#{categoryId},</if>
+            <if test="brandId != null">brand_id=#{brandId},</if>
+            <if test="name != null">name=#{name},</if>
+            <if test="subtitle != null">subtitle=#{subtitle},</if>
+            <if test="mainImage != null">main_image=#{mainImage},</if>
+            <if test="images != null">images=#{images},</if>
+            <if test="detail != null">detail=#{detail},</if>
+            <if test="price != null">price=#{price},</if>
+            <if test="stock != null">stock=#{stock},</if>
+            <if test="status != null">status=#{status},</if>
+            <if test="auditStatus != null">audit_status=#{auditStatus},</if>
+            <if test="auditRemark != null">audit_remark=#{auditRemark},</if>
+            <if test="sort != null">sort=#{sort},</if>
+        </set>
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">DELETE FROM product WHERE id=#{id}</delete>
+
+    <select id="selectList" resultType="com.zhiwei.entity.Product">
+        SELECT * FROM product
+        <where>
+            <if test="keyword != null and keyword != ''">AND (name LIKE CONCAT('%',#{keyword},'%') OR subtitle LIKE CONCAT('%',#{keyword},'%'))</if>
+            <if test="categoryId != null">AND category_id=#{categoryId}</if>
+            <if test="brandId != null">AND brand_id=#{brandId}</if>
+            <if test="status != null">AND status=#{status}</if>
+            <if test="auditStatus != null">AND audit_status=#{auditStatus}</if>
+            <if test="merchantId != null">AND merchant_id=#{merchantId}</if>
+        </where>
+        ORDER BY id DESC LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM product
+        <where>
+            <if test="keyword != null and keyword != ''">AND (name LIKE CONCAT('%',#{keyword},'%') OR subtitle LIKE CONCAT('%',#{keyword},'%'))</if>
+            <if test="categoryId != null">AND category_id=#{categoryId}</if>
+            <if test="brandId != null">AND brand_id=#{brandId}</if>
+            <if test="status != null">AND status=#{status}</if>
+            <if test="auditStatus != null">AND audit_status=#{auditStatus}</if>
+            <if test="merchantId != null">AND merchant_id=#{merchantId}</if>
+        </where>
+    </select>
+
+    <update id="decreaseStock">UPDATE product SET stock = stock - #{qty} WHERE id = #{id} AND stock >= #{qty}</update>
+
+    <select id="selectByDiyTemplateId" resultType="com.zhiwei.entity.Product">
+        SELECT p.* FROM product p INNER JOIN diy_compatibility_rule r ON p.id = r.product_id
+        WHERE r.template_id = #{templateId} AND p.status = 1 AND (p.audit_status = 1 OR p.audit_status IS NULL) AND (p.stock IS NULL OR p.stock > 0) ORDER BY p.id
+    </select>
+</mapper>

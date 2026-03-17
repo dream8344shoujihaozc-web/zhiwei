@@ -1,0 +1,96 @@
+/* 智维 - 统一页面框架与 IT 风格 */
+:root {
+  --page-max-width: 1140px;
+  --content-padding: 20px 24px;
+  --card-radius: 8px;
+  --primary-gradient: linear-gradient(135deg, #1e3a5f 0%, #0d2137 100%);
+  --accent-cyan: #00d4ff;
+  --accent-blue: #409eff;
+}
+
+html, body {
+  height: 100%;
+  background: #f3f6fb;
+}
+
+/* 登录/注册 - 科技感背景 */
+.login-page,
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(1200px 600px at 20% 10%, rgba(64,158,255,.18), transparent 60%),
+              radial-gradient(900px 500px at 80% 30%, rgba(0,212,255,.14), transparent 60%),
+              linear-gradient(180deg, #eef3fb 0%, #f7f9fc 100%);
+}
+.login-page .card,
+.register-page .card {
+  border-radius: 14px;
+  border: 1px solid rgba(64,158,255,.18);
+  box-shadow: 0 10px 28px rgba(0,0,0,.10);
+  backdrop-filter: blur(6px);
+}
+
+/* 买家端主内容区 - 科技感背景 */
+.buyer-layout .main {
+  background: linear-gradient(180deg, #0a1628 0%, #0d2137 30%, #132f4c 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+.buyer-layout .main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(0,212,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+/* 统一内容区宽度 */
+.page-wrap {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* 买家端卡片 - 半透明科技感 */
+.buyer-layout .el-card {
+  background: rgba(255,255,255,.96);
+  border-radius: var(--card-radius);
+  border: 1px solid rgba(0,212,255,.15);
+  box-shadow: 0 4px 20px rgba(0,0,0,.15);
+}
+
+/* 买家端头部 - 深色科技风 */
+.buyer-layout .header {
+  background: linear-gradient(90deg, #0d2137 0%, #1e3a5f 100%) !important;
+  border-bottom: 1px solid rgba(0,212,255,.2);
+  box-shadow: 0 2px 12px rgba(0,0,0,.2);
+}
+.buyer-layout .logo-text { color: #fff !important; }
+.buyer-layout .logo-desc { color: rgba(255,255,255,.7) !important; }
+.buyer-layout .nav-menu { --el-menu-bg-color: transparent !important; --el-menu-text-color: rgba(255,255,255,.85) !important; --el-menu-hover-bg-color: rgba(0,212,255,.15) !important; --el-menu-active-color: #00d4ff !important; }
+.buyer-layout .user-area { color: rgba(255,255,255,.9) !important; }
+.buyer-layout .el-menu-item.is-active { color: #00d4ff !important; border-bottom: 2px solid #00d4ff; }
+
+/* 商家、管理后台 - 统一内容区 */
+.merchant-layout .main {
+  padding: 20px;
+  background: radial-gradient(900px 500px at 20% 0%, rgba(64,158,255,.12), transparent 55%),
+              radial-gradient(700px 420px at 80% 10%, rgba(0,212,255,.10), transparent 55%),
+              linear-gradient(180deg, #f1f5fb 0%, #f7f9fc 100%);
+}
+.merchant-layout .main > * { max-width: var(--page-max-width); margin: 0 auto; width: 100%; box-sizing: border-box; }
+
+.admin-main-wrap .admin-content {
+  background: radial-gradient(900px 500px at 20% 0%, rgba(64,158,255,.12), transparent 55%),
+              radial-gradient(700px 420px at 80% 10%, rgba(0,212,255,.10), transparent 55%),
+              linear-gradient(180deg, #f1f5fb 0%, #f7f9fc 100%) !important;
+}
+.admin-main-wrap .admin-content > * { max-width: var(--page-max-width); margin: 0 auto; width: 100%; box-sizing: border-box; }

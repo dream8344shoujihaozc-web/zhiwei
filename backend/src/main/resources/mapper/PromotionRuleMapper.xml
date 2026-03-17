@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiwei.mapper.PromotionRuleMapper">
+    <insert id="insert">
+        INSERT INTO promotion_rule (promotion_id, rule_key, rule_value) VALUES (#{promotionId}, #{ruleKey}, #{ruleValue})
+    </insert>
+    <select id="selectByPromotionId" resultType="com.zhiwei.entity.PromotionRule">
+        SELECT * FROM promotion_rule WHERE promotion_id = #{promotionId}
+    </select>
+    <delete id="deleteByPromotionId">DELETE FROM promotion_rule WHERE promotion_id = #{promotionId}</delete>
+</mapper>

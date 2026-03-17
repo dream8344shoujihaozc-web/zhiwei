@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiwei.mapper.DiyCompatibilityRuleMapper">
+    <delete id="deleteByProductId">DELETE FROM diy_compatibility_rule WHERE product_id = #{productId}</delete>
+    <insert id="insert">INSERT INTO diy_compatibility_rule (template_id, product_id) VALUES (#{templateId}, #{productId})</insert>
+    <select id="selectTemplateIdsByProductId" resultType="long">SELECT template_id FROM diy_compatibility_rule WHERE product_id = #{productId}</select>
+</mapper>

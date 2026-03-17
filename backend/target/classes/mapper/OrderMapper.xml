@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zhiwei.mapper.OrderMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `order` (order_no, user_id, merchant_id, total_amount, pay_amount, discount_amount, status, receiver_name, receiver_phone, receiver_address, remark)
+        VALUES (#{orderNo}, #{userId}, #{merchantId}, #{totalAmount}, #{payAmount}, #{discountAmount}, #{status}, #{receiverName}, #{receiverPhone}, #{receiverAddress}, #{remark})
+    </insert>
+
+    <select id="selectById" resultType="com.zhiwei.entity.Order">SELECT * FROM `order` WHERE id = #{id}</select>
+    <select id="selectByOrderNo" resultType="com.zhiwei.entity.Order">SELECT * FROM `order` WHERE order_no = #{orderNo}</select>
+
+    <update id="updateStatus">
+        UPDATE `order` SET status = #{status}
+        <if test="payStatus != null">, pay_status = #{payStatus}, pay_time = #{payTime}, pay_channel = #{payChannel}, pay_trade_no = #{payTradeNo}</if>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectByUserId" resultType="com.zhiwei.entity.Order">
+        SELECT * FROM `order` WHERE user_id = #{userId} ORDER BY id DESC LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="selectByMerchantId" resultType="com.zhiwei.entity.Order">
+        SELECT * FROM `order` WHERE merchant_id = #{merchantId} ORDER BY id DESC LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByMerchantId" resultType="long">SELECT COUNT(*) FROM `order` WHERE merchant_id = #{merchantId}</select>
+    <select id="sumPayAmountByMerchantId" resultType="java.math.BigDecimal">SELECT COALESCE(SUM(pay_amount), 0) FROM `order` WHERE merchant_id = #{merchantId} AND pay_status = 1</select>
+
+    <select id="countAll" resultType="long">SELECT COUNT(*) FROM `order`</select>
+    <select id="sumPayAmount" resultType="java.math.BigDecimal">SELECT COALESCE(SUM(pay_amount), 0) FROM `order` WHERE pay_status = 1</select>
+
+    <select id="selectTrendByDays" resultType="map">
+        SELECT DATE(created_at) AS dateStr, COUNT(*) AS orderCount, COALESCE(SUM(CASE WHEN pay_status = 1 THEN pay_amount ELSE 0 END), 0) AS sales
+        FROM `order` WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE(created_at) ORDER BY dateStr
+    </select>
+
+    <select id="selectTrendByDaysByMerchantId" resultType="map">
+        SELECT DATE(created_at) AS dateStr, COUNT(*) AS orderCount, COALESCE(SUM(CASE WHEN pay_status = 1 THEN pay_amount ELSE 0 END), 0) AS sales
+        FROM `order` WHERE merchant_id = #{merchantId} AND created_at >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE(created_at) ORDER BY dateStr
+    </select>
+
+    <update id="updateAddress">
+        UPDATE `order` SET receiver_name = #{receiverName}, receiver_phone = #{receiverPhone}, receiver_address = #{receiverAddress}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateRefund">
+        UPDATE `order` SET discount_amount = COALESCE(discount_amount, 0) + #{refundAmount}, pay_amount = pay_amount - #{refundAmount}
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectAll" resultType="com.zhiwei.entity.Order">
+        SELECT * FROM `order`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (order_no LIKE CONCAT('%',#{keyword},'%') OR receiver_name LIKE CONCAT('%',#{keyword},'%') OR receiver_phone LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+        </where>
+        ORDER BY id DESC LIMIT #{offset}, #{limit}
+    </select>
+    <select id="countAllWithFilter" resultType="long">
+        SELECT COUNT(*) FROM `order`
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND (order_no LIKE CONCAT('%',#{keyword},'%') OR receiver_name LIKE CONCAT('%',#{keyword},'%') OR receiver_phone LIKE CONCAT('%',#{keyword},'%'))
+            </if>
+            <if test="status != null and status != ''">AND status = #{status}</if>
+        </where>
+    </select>
+
+    <update id="updateRating">
+        UPDATE `order` SET rating = #{rating}
+        WHERE id = #{id} AND user_id = #{userId} AND rating IS NULL
+    </update>
+</mapper>
